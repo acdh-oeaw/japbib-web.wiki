@@ -1,16 +1,17 @@
  
 ## Übersicht der wichtigsten MODS-Elemente 
 
-Siehe auch [MODS-Beispiele](MODS-Beispiele)
+* MODS-Spezifikation: http://www.loc.gov/standards/mods/
+* Siehe auch [MODS-Beispiele](MODS-Beispiele)
 
-### Was ein typischer Eintrag enthalten sollte
+### Was ein typischer, MODS-konformer Eintrag enthalten sollte
  
 Buch:
 * `<genre>` =  Textsorte
 * `<name>` = Autor
 * `<titleInfo>`  = Titel
 * `<originInfo>` = Ort, Verlag, Jahr
-* `<subject>` = Angabe zum Inhalt
+* `<subject>` = Schlagworte zu Form und Inhalt
 
 Artikel in Buch, Zeitschrift oder Zeitung: 
 * `<genre>`
@@ -28,10 +29,14 @@ Buch in  *relatedItem/@host*:
 Zeitschrift in *relatedItem/@host*:   
 * `<titleInfo>`
 * `<part>` = Angaben zur Zeitschriftennummer und Seitenzahlen des betreffenden Artikels
-* `<originInfo>` = Jahr 
+* `<originInfo>` = hier nur Jahr 
 
 
-### Details zu *genre*, *relatedItem* und *subject*
+## Details 
+
+Folgende Details sind spezifisch für JB 80, wurden aber MODS-konform realisiert.
+
+#### *genre*, *relatedItem* und *subject*
 
 *genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
 Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
@@ -54,3 +59,65 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 
 * `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend, alle anderen Typen sind optional (*)
 * `<relatedItem type="otherVersion">` wurde kaum eingesetzt, wäre aber ggf. händisch zu ergänzen.
+
+
+### roleTerm 
+
+`<roleTerm>` ist ein Unterelement des `<name>` Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
+Folgende role terms werden von unserem xsl-Stylesheet erkannt und interpretiert: 
+
+|  MODS-Code| Bedeutung | LIDOS (urspr. Code) | JB 80 output | 
+| ------ | ------ | ------ | ------ |
+| aut  | author| Autor, Verfasser, u.ä. |  [Autor]|
+| com  | compiler| Auswahl, u.ä. |  Ausw.|
+| ctb  | contributor | Mitarbeiter, Beitrag, u.ä. | Mitarb.|
+| edt | editor| Herausgeber, u.ä. | Hg. |
+| ill |  illustrator|  Ill. | Ill.|
+| pht | photographer| Fotos| Fotos|
+| red | redactor | Redaktion, Bearbeitung, u.ä. | Red.|
+| trl | translator| Übersetzer, u.ä.| Übs.|
+| win | wrote introduction| Einleitung, Nachwort, u.ä.| Einl./Nachw.|
+| hnr| Honoree| [beteil. Pers., Festschrift] |  Honoratior| 
+
+* In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
+
+## dateIssued
+
+Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<originInfo>` darstellt. Dazu gibt es in JB 80 folgende Besonderheiten:
+
+* Jeder Eintrag sollte eine und nur eine Datumsangabe mit dem Attribut `keyDate="yes"` besitzen. Anhand dieses Attributs wird der Eintrag zeitlich sortiert. Falls mehrere *dateIssued*-Angaben vorhanden sind, sollten diejenigen, welche beim Datieren nicht berücksichtigt werden dürfen, den Attribut-Wert `keyDate="no"` erhalten. 
+* Bei Büchern mit einer Angabe start–end wird das *spätere* Jahr als *keyDate="yes"* bezeichnet.
+* Bei '''Serien''' ist das  '''Anfangsjahr''' als  *keyDate="yes"* zu bezeichnen.
+* Datumsangaben mit Monat und Jahr werden nach dem Schema `encoding="w3cdtf"`(yyyy-mm-dd) codiert.
+* Bei unklaren Datumsangaben wird das Attribut `qualifier="questionable"` angewendet.
+* Zusätzliche Angaben zum Datum werden im Tag `<edition>` notiert.
+
+### Beispiele
+
+1985–1986
+
+```
+<dateIssued point="start" keyDate="no">1985</dateIssued>
+<dateIssued point="end" keyDate="yes">1986</dateIssued>
+```
+
+1985–
+```
+<dateIssued point="start" keyDate="yes">1985</dateIssued>`
+```
+ 
+16.6.1989, 1989/6, ...
+```
+<dateIssued keyDate="no" encoding="w3cdtf">1989-06-16</dateIssued>
+<dateIssued  keyDate="no" encoding="w3cdtf">1989-06</dateIssued>
+```
+
+1994?, ? , im Druck
+```
+<dateIssued qualifier="questionable">1994</dateIssued> 
+
+<dateIssued qualifier="questionable" /> 
+
+<dateIssued qualifier="questionable" />
+<edition>im Druck</edition>
+```
