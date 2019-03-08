@@ -1,6 +1,7 @@
  
 ## Übersicht der wichtigsten MODS-Elemente 
-(S.a. [[MODS-Beispiele]])
+
+Siehe auch [MODS-Beispiele](MODS-Beispiele)
 
 ### Was ein typischer Eintrag enthalten sollte
  
@@ -18,13 +19,13 @@ Artikel in Buch, Zeitschrift oder Zeitung:
 * `<relatedItem type="host">` = Werk, aus dem der Artikel stammt 
 * `<subject>`
 
-Buch in `<relatedItem/@host>`:
+Buch in  *relatedItem/@host*:
 * `<name>`
 * `<titleInfo>` 
 * `<originInfo>`
 * `<part>` = Seitenzahlen des betreffenden Kapitels
 
-Zeitschrift in `<relatedItem/@host>`:   
+Zeitschrift in *relatedItem/@host*:   
 * `<titleInfo>`
 * `<part>` = Angaben zur Zeitschriftennummer und Seitenzahlen des betreffenden Artikels
 * `<originInfo>` = Jahr 
