@@ -187,5 +187,68 @@ Für Arbeiten, die als Hochschulschriften gekennzeichnet sind:
 
 NB: Kommerzielle Publikationen, die aus Hochschulschriften hervorgegangen sind, haben (im Ggs. zum urspr. LIDOS-Code) kein `<genre>thesis</genre>` und auch kein subject „Magisterarbeit“, da es ja bereits einen Eintrag zur unveröffentlichten Arbeit geben sollte. (Werden beide gezählt, würde das die Zahl der Hochschulschriften verfälschen!). 
 
-**Ausnahme**: Wenn ansonsten kein Eintrag mit der entsprechenden Hochschulschrift in JB80 vorhanden ist, werden derartige Publikationen mit zwei genres versehen werden, nämlich „thesis“ und z.B. „book“. Auch das entsprechende subject sollte beibehalten werden. (Auf diese Weise ist gewährleistet, dass der Eintrag auch unter Diss etc. aufscheint.)
+**Ausnahme**: Wenn ansonsten kein Eintrag mit der entsprechenden Hochschulschrift in JB80 vorhanden ist, werden derartige Publikationen mit zwei genres versehen werden, nämlich „thesis“ und z.B. „book“. Auch das entsprechende subject sollte beibehalten. (Auf diese Weise ist gewährleistet, dass der Eintrag auch unter Diss etc. aufscheint.)
 
+### Rezension¶
+
+```
+...
+   <typeOfResource>text</typeOfResource>
+   <genre authority="local">journalArticle</genre>
+   <name type="personal">
+      <namePart>Kaneko, Martin</namePart>
+      <role>
+         <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+      </role>
+   </name>
+   <titleInfo>
+      <title>Rezension zu: Tätowierung ostasiatischer Art (Martischnig, Michael; 1987)</title>
+   </titleInfo>
+   <nowiki><!-- Rezensiertes Werk: --></nowiki>
+   <relatedItem type="reviewOf">
+     <titleInfo>
+        <title>Tätowierung ostasiatischer Art</title>
+     </titleInfo>
+     <name type="personal">
+       <namePart>Martischnig, Michael </namePart>
+       <role>
+         <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+       </role>
+     </name>
+     <originInfo>
+        <dateIssued keyDate="no">1987</dateIssued>
+     <publisher>Verl. der Österr. Akad. der Wiss.</publisher>
+     <place>
+        <placeTerm type="text">Wien</placeTerm>
+     </place>
+     </originInfo>
+   </relatedItem> 
+   <nowiki><!-- erschienen in: --></nowiki>
+   <relatedItem type="host">
+      <titleInfo>
+         <title>Informationen des Akademischen Arbeitskreises Japan</title>
+      </titleInfo>
+      <originInfo>
+         <dateIssued keyDate="yes">1989</dateIssued>
+      </originInfo>
+      <part>
+         <extent unit="page">
+            <start>4</start>
+            <end>7</end>
+         </extent>
+         <detail type="issue">
+            <number>2</number>
+         </detail>
+      </part>
+   </relatedItem>
+   <subject usage="primary">
+      <topic>Rezension</topic>
+   </subject>
+   <subject usage="secondary">
+      <topic>Form</topic>
+   </subject>
+   ...
+```
+
+* Bei mehreren rezensierten Werken erhält jedes rezensierte Werk ein eigenes *relatedItem/@reviewOf*. 
+* Ist ein rezensiertes Werk ein nicht-selbständiger Teil eines übergeordneten Werkes, stehen die Angaben des übergeordneten Werkes als ein eigenes *relatedItem/@host* innerhalb von *relatedItem/@reviewOf*.
