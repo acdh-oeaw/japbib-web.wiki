@@ -43,7 +43,7 @@
 
 ### Zeitschriftenartikel
 
-> Abe, Kôbô/ Arimura, T. (Übs.), „Der rote Kokon.“ ''Mu-u-ze'' 5 (1986), S. 65–69 (orig. Akai mayu, 1950) 
+> Abe, Kôbô/ Arimura, T. (Übs.), „Der rote Kokon.“ *Mu-u-ze* 5 (1986), S. 65–69 (orig. *Akai mayu*, 1950) 
 
 ```
 ...
@@ -94,3 +94,95 @@
    </subject>
    ...
 ```
+
+### Beitrag in Sammelband
+
+> Schauwecker, Detlev, „Terakoya no dan oder Die Dorfschule. Bemerkungen zu fünf Bearbeitungen eines japanischen Bühnenstoffs.“ In: Lokowandt, Ernst (Hg.), ''Referate des 1. Japanologentags der OAG in Tokyo.'' München: Iudicium-Verl., 1990, S. 207–208 
+
+```
+...
+   <genre authority="local">bookSection</genre>
+   <name type="personal">
+      <namePart>Schauwecker, Detlev</namePart>
+      <role>
+         <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+      </role>
+   </name>
+   <titleInfo>
+      <title>Terakoya no dan oder Die Dorfschule</title>
+      <subTitle>Bemerkungen zu fünf Bearbeitungen eines japanischen Bühnenstoffs</subTitle>
+   </titleInfo>
+   <relatedItem type="host">
+      <titleInfo>
+         <title>Referate des 1. Japanologentags der OAG in Tokyo</title>
+      </titleInfo>
+      <name type="personal">
+         <namePart>Lokowandt, Ernst</namePart>
+         <role>
+            <roleTerm type="code" authority="marcrelator">edt</roleTerm>
+         </role>
+      </name>
+      <originInfo>
+         <dateIssued keyDate="yes">1990</dateIssued>
+         <publisher>Iudicium-Verl.</publisher>
+         <place>
+            <placeTerm type="text">München</placeTerm>
+         </place>
+      </originInfo>
+      <part>
+         <extent unit="page">
+            <start>207</start>
+            <end>208</end>
+         </extent>
+      </part>
+   </relatedItem>
+   <subject>
+      <topic>Beitrag zu Sammelwerk</topic>
+   </subject>
+   ...
+```
+
+### Diplomarbeit, Diss, etc.
+
+Für Arbeiten, die als Hochschulschriften gekennzeichnet sind:
+
+```
+...
+  <genre authority="local">thesis</genre>
+   <name type="personal">
+      <namePart>Bachmayer, Eva</namePart>
+      <role>
+         <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+      </role>
+   </name>
+   <titleInfo>
+      <nonSort>"</nonSort>
+      <title>Gequälter Engel"</title>
+      <subTitle>Das Frauenbild in den erotischen Comics in Japan</subTitle>
+   </titleInfo>
+   <originInfo>
+      <place>
+         <placeTerm type="text">Wien</placeTerm>
+      </place>
+      <publisher>Univ. Wien</publisher>
+      <dateIssued keyDate="yes">1985</dateIssued>
+   </originInfo>
+   <physicalDescription>
+      <extent unit="page">149</extent>
+      <note>Ill.</note>
+   </physicalDescription>
+   <subject>
+      <topic>Magister-, Diplomarbeit</topic>
+   </subject>
+   ...
+```
+* `<genre authority="local">thesis</genre>` für alle;
+* Form des Diploms mit `<subject><topic>` unterscheiden:
+** Magister-, Diplomarbeit
+** Dissertation
+** Habilitationsschrift
+
+NB: Kommerzielle Publikationen, die aus Hochschulschriften hervorgegangen sind, haben (im Ggs. zum urspr. LIDOS-Code) kein <genre>thesis</genre> und auch kein subject „Magisterarbeit“, da es ja bereits einen Eintrag zur unveröffentlichten Arbeit geben sollte. (Werden beide gezählt, würde das die Zahl der Hochschulschriften verfälschen!). 
+
+**Ausnahme**: Wenn ansonsten kein Eintrag mit der entsprechenden Hochschulschrift in JB80 vorhanden ist, werden derartige Publikationen mit zwei genres versehen werden, nämlich „thesis“ und z.B. „book“. Auch das entsprechende subject sollte beibehalten werden. (Auf diese Weise ist gewährleistet, dass der Eintrag auch unter Diss etc. aufscheint.)
+
