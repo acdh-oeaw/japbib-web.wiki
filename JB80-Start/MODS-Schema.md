@@ -64,7 +64,7 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 ### roleTerm 
 
 `<roleTerm>` ist ein Unterelement des `<name>` Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
-Folgende role terms werden von unserem xsl-Stylesheet erkannt und interpretiert: 
+Folgende role terms werden in diesem Projekt erkannt und interpretiert (JB 80 output): 
 
 |  MODS-Code| Bedeutung | LIDOS (urspr. Code) | JB 80 output | 
 | ------ | ------ | ------ | ------ |
@@ -77,7 +77,7 @@ Folgende role terms werden von unserem xsl-Stylesheet erkannt und interpretiert:
 | red | redactor | Redaktion, Bearbeitung, u.ä. | Red.|
 | trl | translator| Übersetzer, u.ä.| Übs.|
 | win | wrote introduction| Einleitung, Nachwort, u.ä.| Einl./Nachw.|
-| hnr| Honoree| [beteil. Pers., Festschrift] |  Honoratior| 
+| hnr| honoree| [beteil. Pers., Festschrift] |  Honoratior| 
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
 
