@@ -178,11 +178,14 @@ Für Arbeiten, die als Hochschulschriften gekennzeichnet sind:
 ```
 * `<genre authority="local">thesis</genre>` für alle;
 * Form des Diploms mit `<subject><topic>` unterscheiden:
-** Magister-, Diplomarbeit
-** Dissertation
-** Habilitationsschrift
 
-NB: Kommerzielle Publikationen, die aus Hochschulschriften hervorgegangen sind, haben (im Ggs. zum urspr. LIDOS-Code) kein <genre>thesis</genre> und auch kein subject „Magisterarbeit“, da es ja bereits einen Eintrag zur unveröffentlichten Arbeit geben sollte. (Werden beide gezählt, würde das die Zahl der Hochschulschriften verfälschen!). 
+```
+<topic>Magister-, Diplomarbeit</topic>
+<topic>Dissertation</topic>
+<topic>Habilitationsschrift</topic> 
+```
+
+NB: Kommerzielle Publikationen, die aus Hochschulschriften hervorgegangen sind, haben (im Ggs. zum urspr. LIDOS-Code) kein `<genre>thesis</genre>` und auch kein subject „Magisterarbeit“, da es ja bereits einen Eintrag zur unveröffentlichten Arbeit geben sollte. (Werden beide gezählt, würde das die Zahl der Hochschulschriften verfälschen!). 
 
 **Ausnahme**: Wenn ansonsten kein Eintrag mit der entsprechenden Hochschulschrift in JB80 vorhanden ist, werden derartige Publikationen mit zwei genres versehen werden, nämlich „thesis“ und z.B. „book“. Auch das entsprechende subject sollte beibehalten werden. (Auf diese Weise ist gewährleistet, dass der Eintrag auch unter Diss etc. aufscheint.)
 
