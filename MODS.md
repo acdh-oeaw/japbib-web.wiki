@@ -1,10 +1,9 @@
  
-## Übersicht der wichtigsten MODS-Elemente 
 
 * MODS-Spezifikation: http://www.loc.gov/standards/mods/
 * Siehe auch [MODS-Beispiele](MODS-Beispiele)
 
-### Was ein typischer, MODS-konformer Eintrag enthalten sollte
+## Übersicht der wichtigsten MODS-Elemente  
  
 Buch:
 * `<genre>` =  Textsorte
@@ -34,9 +33,9 @@ Zeitschrift in *relatedItem/@host*:
 
 ## Details 
 
-Folgende Details sind spezifisch für JB 80, wurden aber MODS-konform realisiert.
+Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform realisiert.
 
-#### *genre*, *relatedItem* und *subject*
+### *genre*, *relatedItem* und *subject*
 
 *genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
 Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
@@ -81,7 +80,7 @@ Folgende role terms werden von unserem xsl-Stylesheet erkannt und interpretiert:
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
 
-## dateIssued
+### dateIssued
 
 Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<originInfo>` darstellt. Dazu gibt es in JB 80 folgende Besonderheiten:
 
@@ -92,7 +91,7 @@ Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<or
 * Bei unklaren Datumsangaben wird das Attribut `qualifier="questionable"` angewendet.
 * Zusätzliche Angaben zum Datum werden im Tag `<edition>` notiert.
 
-### Beispiele
+#### Beispiele
 
 1985–1986
 
