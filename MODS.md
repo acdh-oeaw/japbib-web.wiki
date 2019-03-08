@@ -1,6 +1,7 @@
- 
+Die bibliographischen Einträge der Japan-Bibliographie (JB 80) wurden nach MODS-Schema codiert.
 
-* MODS-Spezifikation: http://www.loc.gov/standards/mods/
+ >  Metadata Object Description Schema (MODS) is a schema for a bibliographic element set that may be used for a variety of purposes, and particularly for library applications. The standard is maintained by the Network Development and MARC Standards Office of the Library of Congress with input from users. (http://www.loc.gov/standards/mods/)
+ 
 * Siehe auch [MODS-Beispiele](MODS-Beispiele)
 
 ## Übersicht der wichtigsten MODS-Elemente  
