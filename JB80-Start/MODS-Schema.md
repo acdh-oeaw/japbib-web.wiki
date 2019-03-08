@@ -38,6 +38,17 @@ Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform reali
 
 ### *genre*, *relatedItem* und *subject*
 
+Beispiel:
+<genre authority="local">book</genre>
+...
+<relatedItem type="series">
+      <titleInfo>...</titleInfo>
+</relatedItem>
+...
+<subject>
+      <topic>Einzelwerk</topic>
+</subject>
+
 *genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
 Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
 
@@ -56,14 +67,24 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 | thesis | *original, *otherVersion | Dissertation|
 | thesis | *original, *otherVersion | Magister-, Diplomarbeit| 
 
-
-* `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend, alle anderen Typen sind optional (*)
-* `<relatedItem type="otherVersion">` wurde kaum eingesetzt, wäre aber ggf. händisch zu ergänzen.
-
+* `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend
+* `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
+* Alle anderen Typen sind optional (*)
+* `<relatedItem type="otherVersion">` wurde kaum eingesetzt, da aus dem urspr. Code nicht maschinell generierbar, wird aber ggf. händisch ergänzt.
 
 ### roleTerm 
 
 `<roleTerm>` ist ein Unterelement des `<name>` Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
+
+```
+<name type="personal">
+   <namePart>Cieslick, Hubert</namePart>
+   <role>
+      <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+   </role>
+</name>
+```
+
 Folgende role terms werden in diesem Projekt erkannt und interpretiert (JB 80 output): 
 
 |  MODS-Code| Bedeutung | LIDOS (urspr. Code) | JB 80 output | 
