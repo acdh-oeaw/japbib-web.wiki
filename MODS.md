@@ -33,7 +33,8 @@ Zeitschrift in *relatedItem/@host*:
 
 ### Details zu *genre*, *relatedItem* und *subject*
 
-Die wichtigsten Publikationsformen mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic):
+*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
+Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
 
 |  genre | relatedItem[@type] | subject/topic |
 | ------ | ------ | ------ |
@@ -45,7 +46,7 @@ Die wichtigsten Publikationsformen mit den möglichen MODS-Elementen (genre, rel
 | bookSection | host, *original, *reviewOf, *otherVersion| Beitrag zu Sammelwerk|
 | journalArticle | host, *original, *reviewOf, *otherVersion | Zeitschriftenartikel|
 | newspaperArticle | host, *original, *reviewOf, *otherVersion| Zeitungsartikel|
-| newspaperArticle, bookSection | host, reviewOf, *otherVersion; *series(host) |Rezension|
+| newspaperArticle, bookSection | host, reviewOf, *otherVersion; *series |Rezension|
 | thesis | *original, *otherVersion | Habilitationsschrift|
 | thesis | *original, *otherVersion | Dissertation|
 | thesis | *original, *otherVersion | Magister-, Diplomarbeit| 
