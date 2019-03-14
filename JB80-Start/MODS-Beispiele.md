@@ -1,9 +1,11 @@
-### Buch
+# MODS Beispiele
+
+# Buch
 
 > Cieslick, Hubert/ Koch, Alois (Hg., Übs.), *Das Blut der Märtyrer ist Samen der Christen. Bilder aus der japanischen Kirchengeschichte.*
 > Bergisch Gladbach: Heider, 1988 (100 S., Ill.)
 
-```
+```XML
 ...
    <genre authority="local">book</genre>
    <name type="personal">
@@ -45,7 +47,7 @@
 
 > Abe, Kôbô/ Arimura, T. (Übs.), „Der rote Kokon.“ *Mu-u-ze* 5 (1986), S. 65–69 (orig. *Akai mayu*, 1950) 
 
-```
+```XML
 ...
    <genre authority="local">journalArticle</genre>
    <name type="personal">
@@ -99,7 +101,7 @@
 
 > Schauwecker, Detlev, „Terakoya no dan oder Die Dorfschule. Bemerkungen zu fünf Bearbeitungen eines japanischen Bühnenstoffs.“ In: Lokowandt, Ernst (Hg.), ''Referate des 1. Japanologentags der OAG in Tokyo.'' München: Iudicium-Verl., 1990, S. 207–208 
 
-```
+```XML
 ...
    <genre authority="local">bookSection</genre>
    <name type="personal">
@@ -146,7 +148,7 @@
 
 Für Arbeiten, die als Hochschulschriften gekennzeichnet sind:
 
-```
+```XML
 ...
   <genre authority="local">thesis</genre>
    <name type="personal">
@@ -176,10 +178,11 @@ Für Arbeiten, die als Hochschulschriften gekennzeichnet sind:
    </subject>
    ...
 ```
+
 * `<genre authority="local">thesis</genre>` für alle;
 * Form des Diploms mit `<subject><topic>` unterscheiden:
 
-```
+```XML
 <topic>Magister-, Diplomarbeit</topic>
 <topic>Dissertation</topic>
 <topic>Habilitationsschrift</topic> 
@@ -191,7 +194,7 @@ NB: Kommerzielle Publikationen, die aus Hochschulschriften hervorgegangen sind, 
 
 ### Rezension¶
 
-```
+```XML
 ...
    <typeOfResource>text</typeOfResource>
    <genre authority="local">journalArticle</genre>

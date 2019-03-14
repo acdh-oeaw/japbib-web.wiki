@@ -1,3 +1,5 @@
+# MODS Schema
+
 Die bibliographischen Einträge der Japan-Bibliographie (JB 80) wurden nach MODS-Schema codiert.
 
  >  Metadata Object Description Schema (MODS) is a schema for a bibliographic element set that may be used for a variety of purposes, and particularly for library applications. The standard is maintained by the Network Development and MARC Standards Office of the Library of Congress with input from users. (http://www.loc.gov/standards/mods/)
@@ -39,6 +41,7 @@ Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform reali
 ### *genre*, *relatedItem* und *subject*
 
 Beispiel:
+```XML
 <genre authority="local">book</genre>
 ...
 <relatedItem type="series">
@@ -48,24 +51,25 @@ Beispiel:
 <subject>
       <topic>Einzelwerk</topic>
 </subject>
+```
 
 *genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
 Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
 
-|  genre | relatedItem[@type] | subject/topic |
-| ------ | ------ | ------ |
-| book | *series, *original, *otherVersion | Einzelwerk | 
-| book | *series, *original, *otherVersion | Sammelwerk|
-| journal | *series, *otherVersion | Zeitschrift|
-| series | *otherVersion | Schriftenreihe |
-| series| *otherVersion | Zeitschriftenartige Reihe|
-| bookSection | host, *original, *reviewOf, *otherVersion| Beitrag zu Sammelwerk|
-| journalArticle | host, *original, *reviewOf, *otherVersion | Zeitschriftenartikel|
-| newspaperArticle | host, *original, *reviewOf, *otherVersion| Zeitungsartikel|
-| newspaperArticle, bookSection | host, reviewOf, *otherVersion; *series |Rezension|
-| thesis | *original, *otherVersion | Habilitationsschrift|
-| thesis | *original, *otherVersion | Dissertation|
-| thesis | *original, *otherVersion | Magister-, Diplomarbeit| 
+| genre                         | relatedItem[@type]                        | subject/topic             |
+| ----------------------------- | ----------------------------------------- | ------------------------- |
+| book                          | *series, *original, *otherVersion         | Einzelwerk                |
+| book                          | *series, *original, *otherVersion         | Sammelwerk                |
+| journal                       | *series, *otherVersion                    | Zeitschrift               |
+| series                        | *otherVersion                             | Schriftenreihe            |
+| series                        | *otherVersion                             | Zeitschriftenartige Reihe |
+| bookSection                   | host, *original, *reviewOf, *otherVersion | Beitrag zu Sammelwerk     |
+| journalArticle                | host, *original, *reviewOf, *otherVersion | Zeitschriftenartikel      |
+| newspaperArticle              | host, *original, *reviewOf, *otherVersion | Zeitungsartikel           |
+| newspaperArticle, bookSection | host, reviewOf, *otherVersion; *series    | Rezension                 |
+| thesis                        | *original, *otherVersion                  | Habilitationsschrift      |
+| thesis                        | *original, *otherVersion                  | Dissertation              |
+| thesis                        | *original, *otherVersion                  | Magister-, Diplomarbeit   |
 
 * `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend
 * `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
@@ -87,18 +91,18 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 
 Folgende role terms werden in diesem Projekt erkannt und interpretiert (JB 80 output): 
 
-|  MODS-Code| Bedeutung | LIDOS (urspr. Code) | JB 80 output | 
-| ------ | ------ | ------ | ------ |
-| aut  | author| Autor, Verfasser, u.ä. |  [Autor]|
-| com  | compiler| Auswahl, u.ä. |  Ausw.|
-| ctb  | contributor | Mitarbeiter, Beitrag, u.ä. | Mitarb.|
-| edt | editor| Herausgeber, u.ä. | Hg. |
-| ill |  illustrator|  Ill. | Ill.|
-| pht | photographer| Fotos| Fotos|
-| red | redactor | Redaktion, Bearbeitung, u.ä. | Red.|
-| trl | translator| Übersetzer, u.ä.| Übs.|
-| win | wrote introduction| Einleitung, Nachwort, u.ä.| Einl./Nachw.|
-| hnr| honoree| [beteil. Pers., Festschrift] |  Honoratior| 
+| MODS-Code | Bedeutung          | LIDOS (urspr. Code)          | JB 80 output |
+| --------- | ------------------ | ---------------------------- | ------------ |
+| aut       | author             | Autor, Verfasser, u.ä.       | [Autor]      |
+| com       | compiler           | Auswahl, u.ä.                | Ausw.        |
+| ctb       | contributor        | Mitarbeiter, Beitrag, u.ä.   | Mitarb.      |
+| edt       | editor             | Herausgeber, u.ä.            | Hg.          |
+| ill       | illustrator        | Ill.                         | Ill.         |
+| pht       | photographer       | Fotos                        | Fotos        |
+| red       | redactor           | Redaktion, Bearbeitung, u.ä. | Red.         |
+| trl       | translator         | Übersetzer, u.ä.             | Übs.         |
+| win       | wrote introduction | Einleitung, Nachwort, u.ä.   | Einl./Nachw. |
+| hnr       | honoree            | [beteil. Pers., Festschrift] | Honoratior   |
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
 
@@ -117,24 +121,24 @@ Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<or
 
 1985–1986
 
-```
+```XML
 <dateIssued point="start" keyDate="no">1985</dateIssued>
 <dateIssued point="end" keyDate="yes">1986</dateIssued>
 ```
 
 1985–
-```
+```XML
 <dateIssued point="start" keyDate="yes">1985</dateIssued>`
 ```
  
 16.6.1989, 1989/6, ...
-```
+```XML
 <dateIssued keyDate="no" encoding="w3cdtf">1989-06-16</dateIssued>
 <dateIssued  keyDate="no" encoding="w3cdtf">1989-06</dateIssued>
 ```
 
 1994?, ? , im Druck
-```
+```XML
 <dateIssued qualifier="questionable">1994</dateIssued> 
 
 <dateIssued qualifier="questionable" /> 
