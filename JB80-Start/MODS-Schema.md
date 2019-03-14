@@ -41,7 +41,7 @@ Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform reali
 ### *genre*, *relatedItem* und *subject*
 
 Beispiel:
-```XML
+```xml
 <genre authority="local">book</genre>
 ...
 <relatedItem type="series">
@@ -80,7 +80,7 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 
 `<roleTerm>` ist ein Unterelement des `<name>` Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
 
-```
+```xml
 <name type="personal">
    <namePart>Cieslick, Hubert</namePart>
    <role>
@@ -121,24 +121,24 @@ Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<or
 
 1985–1986
 
-```XML
+```xml
 <dateIssued point="start" keyDate="no">1985</dateIssued>
 <dateIssued point="end" keyDate="yes">1986</dateIssued>
 ```
 
 1985–
-```XML
+```xml
 <dateIssued point="start" keyDate="yes">1985</dateIssued>`
 ```
  
 16.6.1989, 1989/6, ...
-```XML
+```xml
 <dateIssued keyDate="no" encoding="w3cdtf">1989-06-16</dateIssued>
 <dateIssued  keyDate="no" encoding="w3cdtf">1989-06</dateIssued>
 ```
 
 1994?, ? , im Druck
-```XML
+```xml
 <dateIssued qualifier="questionable">1994</dateIssued> 
 
 <dateIssued qualifier="questionable" /> 
