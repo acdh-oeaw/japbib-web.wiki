@@ -6,7 +6,7 @@ Die bibliographischen Einträge der Japan-Bibliographie (JB 80) wurden nach MODS
  
 * Siehe auch [MODS-Beispiele](MODS-Beispiele)
 
-## Übersicht der wichtigsten MODS-Elemente  
+## Übersicht der wichtigsten MODS-Elemente (top-level elements)
  
 Buch:
 * `<genre>` =  Textsorte
@@ -74,7 +74,9 @@ Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic*
 * `<relatedItem type="original">` ist bei Übersetzungen üblich
 * Alle anderen Typen von relatedItem sind optional (*) 
 
-### name: Angeben zu den Autoren
+### *name*: Angaben zu den Autoren
+
+Jedes name-Tag muss sowohl den Namen selbst (`namePart`) als auch eine Funktion (`role/roleTerm`) enthalten. 
 
 Beispiel:
 
@@ -87,11 +89,11 @@ Beispiel:
 </name>
 ```
 
-####namePart
+#### *namePart*
 
-2 Typen: 
+Typen: 
 1. *type="personal"*: menschliche Individuen
-2. **type="corporate"*: Institutionen, Firmen
+2. *type="corporate"*: Institutionen, Firmen
 
 * *type="personal"* wird grundsätzlich nach dem Schema „Familienname, Vorname“ angegeben, eigene Tags für Vornamen etc. werden nicht verwendet. 
 * Historische japanische Namen wie z.B. „Murasaki Shikibu“ oder „Kamo no Chōmei“ werden ohne Beistriche angegeben, rezente Namen hingegen mit Beistrichen: „Abe, Kōbō“.
@@ -109,7 +111,19 @@ Beispiel:
 
 #### roleTerm 
 
-`<roleTerm>` ist ein Unterelement des `<name>`-Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
+`<roleTerm>` ist ein Unterelement des `<name>`-Tags und spezifiziert die Funktion einer Person oder Institution im Hinblick auf die betreffende Publikation. Die Codierung der Funktionen folgt  der [MARC Code List for Relators](https://www.loc.gov/marc/relators/relaterm.html), daher `authority="marcrelator"`.
+
+Mehrere Funktionen einer Person werden folgendermaßen codiert: 
+
+```xml 
+<name type="personal"> 
+   ...
+   <role>
+      <roleTerm type="code" authority="marcrelator">edt</roleTerm>
+      <roleTerm type="code" authority="marcrelator">trl</roleTerm>
+   </role>
+</name>
+```
 
 Folgende role terms werden in diesem Projekt verwendet: 
 
@@ -128,21 +142,57 @@ Folgende role terms werden in diesem Projekt verwendet:
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
 
-### dateIssued
+### *titleInfo*: Angeben zum Werktitel
 
-Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<originInfo>` darstellt. Dazu gibt es in JB 80 folgende Besonderheiten:
+Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
+
+```xml
+<titleInfo>
+   <nonSort>"</nonSort>
+   <title>Dieses Japan ist auf Reisen"</title>
+   <subTitle>Erinnerung an Bruno Taut</subTitle>
+</titleInfo>
+```
+* `<nonSort>` enthält Textteile, die bei der Titelsortierung nicht berücksichtigt werden. Dazu zählen Anführungszeichen, aber auch Pronomen. 
+* Aus Gründen der Such-Ökonomie enthalten Einträge darüber hinaus den vollen Titel in Form einer `<extension>` (am Ende der top-level elements):
+
+```xml
+<extension>
+      <jb80:data>
+         <titleInfo context="mods">"Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut</titleInfo>
+      </jb80:data>
+</extension> 
+``` 
+
+### *originInfo*: Angaben zu Ort und Zeit der Veröffentlichung
+
+```xml
+<originInfo>
+   <dateIssued keyDate="yes">1990</dateIssued>
+   <publisher>Iudicium-Verl.</publisher>
+   <place>
+      <placeTerm type="text">München</placeTerm>
+   </place>
+</originInfo>
+```
+
+#### *publisher*, *place*
+
+Folgen immer dem oben angegebenen Muster. Nur für Buch-artige Veröffentlichungen verpflichtend. 
+
+#### *dateIssued*: Angaben zum Datum der Veröffentlichung
+
+Das Publikationsdatum steht in `<dateIssued>`, welches immer innerhalb von `<originInfo>` angegeben werden muss. Ein *dateIssued* sollte in jedem Eintrag vorhanden sein, mehrere *dateIssued*-Angaben sind möglich. Dazu gibt es in JB 80 folgende Besonderheiten:
+
+##### *keyDate*
 
 * Jeder Eintrag sollte eine und nur eine Datumsangabe mit dem Attribut `keyDate="yes"` besitzen. Anhand dieses Attributs wird der Eintrag zeitlich sortiert. Falls mehrere *dateIssued*-Angaben vorhanden sind, sollten diejenigen, welche beim Datieren nicht berücksichtigt werden dürfen, den Attribut-Wert `keyDate="no"` erhalten. 
-* Bei Büchern mit einer Angabe start–end wird das *spätere* Jahr als *keyDate="yes"* bezeichnet.
-* Bei '''Serien''' ist das  '''Anfangsjahr''' als  *keyDate="yes"* zu bezeichnen.
-* Datumsangaben mit Monat und Jahr werden nach dem Schema `encoding="w3cdtf"`(yyyy-mm-dd) codiert.
-* Bei unklaren Datumsangaben wird das Attribut `qualifier="questionable"` angewendet.
-* Zusätzliche Angaben zum Datum werden im Tag `<edition>` notiert.
 
-#### Beispiele
+##### *point*
+
+Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 
 1985–1986
-
 ```xml
 <dateIssued point="start" keyDate="no">1985</dateIssued>
 <dateIssued point="end" keyDate="yes">1986</dateIssued>
@@ -152,12 +202,24 @@ Das Publikationsdatum steht in `<dateIssued>`, welches ein Unterelement von `<or
 ```xml
 <dateIssued point="start" keyDate="yes">1985</dateIssued>`
 ```
+
+* Bei Büchern mit einer Angabe start–end wird das *spätere* Jahr als *keyDate="yes"* bezeichnet.
+* Bei '''Serien''' ist das  '''Anfangsjahr''' als  *keyDate="yes"* zu bezeichnen.
+
+###### *encoding*: Spezielle Datumsformate
+
+* Datumsangaben mit Monat und Jahr werden nach dem Schema `encoding="w3cdtf"`(yyyy-mm-dd) codiert.
  
 16.6.1989, 1989/6, ...
 ```xml
 <dateIssued keyDate="no" encoding="w3cdtf">1989-06-16</dateIssued>
 <dateIssued  keyDate="no" encoding="w3cdtf">1989-06</dateIssued>
 ```
+
+##### Sonstige Datumsformate
+
+* Bei unklaren Datumsangaben wird das Attribut `qualifier="questionable"` angewendet.
+* Zusätzliche Angaben zum Datum werden im Tag `<edition>` notiert.
 
 1994?, ? , im Druck
 ```xml
