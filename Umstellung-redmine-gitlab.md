@@ -5,6 +5,6 @@
 - `TortoiseGit->Settungs`
 - Links etwa in der mitte des Baums gibt es `Git->Remote`
 - Dann rechts unter `Remotes->origin` anklicken
-- Unter URL steht `https://<vnachname>@redmine.acdh.oeaw.ac.at/...` -> ersetzen durch `https://gitlab.com/acdh-oeaw/dboe/dboe_tei_modelling.git`
+- Unter URL steht `https://<vnachname>@redmine.acdh.oeaw.ac.at/...` -> ersetzen durch `https://gitlab.com/acdh-oeaw/japan-bibliographie/japan-bibliographie.git`
 - `Add New/Save` klicken
 - `OK` 
