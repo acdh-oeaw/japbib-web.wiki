@@ -300,13 +300,14 @@ Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 ```
 
 Folgende Arten von verwandten  Publikationen werden unterschieden: 
+
 * `<relatedItem type="host">`: Übergeordnete Publikation (Sammelband, Zeitschrift) eines Artikels
 * `<relatedItem type="original">`: übersetztes Werk 
 * `<relatedItem type="reviewOf">`: rezensiertes Werk bei Rezensionen
 * `<relatedItem type="series">`: Angaben zur Reihe, in der eine   
 * `<relatedItem type="otherVersion">`
 
-* Alle Tags für selbständige Publikationen können in `relatedItem` eingebunden werden. Zusätzlich existiert das Subelement `part`, um die Beziehung zu einem untergeordnet Werk darzustellen.  
+Alle Tags für selbständige Publikationen können in `relatedItem` eingebunden werden. Zusätzlich existiert das Subelement `part`, um die Beziehung zu einem untergeordnet Werk darzustellen.  
  
 #### *part*
 
@@ -343,6 +344,7 @@ Enthält Seiten, Bandnummer (Jahrgang) oder Ausgabennummer eines Artikels oder e
 ```
 
 Attribute: 
+
 * `@usage="primary"` zeigt ein spezifisches Schlagwort aus dem Thesaurus an, das dem Eintrag zugeordnet wurde
 * `@usage="secondary"` zeigt die dem *primary*-Schlagwort übergeordneten Schlagworte.
 * `@displayLabel="Stichworte"` zeigt ein frei vergebenes Stichwort an.
