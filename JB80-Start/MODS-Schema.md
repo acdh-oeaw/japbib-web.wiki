@@ -52,8 +52,12 @@ Beispiel:
 ```
 
 <details>
-<summary>Weitere Details</summary>
- 
+<summary>
+Details zu genre und topic
+</summary>
+
+<table><tr><td>
+
 Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic* sowie den korrespondierenden MODS-Elementen *genre* und *relatedItem* sind:
 
 |subject/topic              | genre                         | relatedItem[@type]| 
@@ -76,6 +80,8 @@ Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic*
 * `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
 * `<relatedItem type="original">` ist bei Übersetzungen üblich
 * Alle anderen Typen von relatedItem sind optional (*) 
+</td></tr></table>
+
 </details>
 
 ### *name*: Angaben zu den Autoren
@@ -94,7 +100,9 @@ Beispiel:
 ```
 
 <details>
-<summary>Details zu *namePart* und *roleTerm*</summary>
+<summary>Details zu namePart und roleTerm</summary>
+
+<table><tr><td>
 
 #### *namePart*
 
@@ -148,6 +156,8 @@ Folgende role terms werden in diesem Projekt verwendet:
 | hnr       | honoree            | [beteil. Pers., Festschrift] | Honoratior   |
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
+
+</td></tr></table>
 </details>
 
 ### *titleInfo*: Angeben zum Werktitel
@@ -163,8 +173,9 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
 ```
 
 <details>
-<summary>Details zu *nonSort* etc.</summary>
+<summary>Details zu nonSort etc.</summary>
 
+<table width="100%" cellpadding="10" border="2"><tr><td>
 * `<nonSort>` enthält Textteile, die bei der Titelsortierung nicht berücksichtigt werden. Dazu zählen Anführungszeichen, aber auch Pronomen. 
 * Aus Gründen der Such-Ökonomie enthalten Einträge darüber hinaus den vollen Titel in Form einer `<extension>` (am Ende der top-level elements):
 
@@ -175,6 +186,8 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
       </jb80:data>
 </extension> 
 ``` 
+
+</td></tr></table>
 </details>
 
 ### *originInfo*: Angaben zu Ort und Zeit der Veröffentlichung
@@ -197,10 +210,10 @@ Folgen immer dem oben angegebenen Muster. Nur für Buch-artige Veröffentlichung
 
 Das Publikationsdatum steht in `<dateIssued>`, welches immer innerhalb von `<originInfo>` angegeben werden muss. Ein *dateIssued* sollte in jedem Eintrag vorhanden sein, mehrere *dateIssued*-Angaben sind möglich. 
 
-
 <details>
-<summary>Besonderheiten zu *dateIssued*</summary>
+<summary>Details zu dateIssued</summary>
 
+<table><tr><td>
 ##### *keyDate*
 
 * Jeder Eintrag sollte eine und nur eine Datumsangabe mit dem Attribut `keyDate="yes"` besitzen. Anhand dieses Attributs wird der Eintrag zeitlich sortiert. Falls mehrere *dateIssued*-Angaben vorhanden sind, sollten diejenigen, welche beim Datieren nicht berücksichtigt werden dürfen, den Attribut-Wert `keyDate="no"` erhalten. 
@@ -247,4 +260,5 @@ Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 <dateIssued qualifier="questionable" />
 <edition>im Druck</edition>
 ```
+</td></tr></table>
 </details>
