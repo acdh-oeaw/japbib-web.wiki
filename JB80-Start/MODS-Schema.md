@@ -40,6 +40,8 @@ Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform reali
 
 ### *genre* und *subject*: Angaben zur Textsorte
 
+*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem*  (s.u.) enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen.
+
 Beispiel:
 ```xml
 <genre authority="local">book</genre>
@@ -49,7 +51,8 @@ Beispiel:
 </subject>
 ```
 
-*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem*  (s.u.) enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
+<details>
+<summary>Weitere Details</summary>
  
 Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic* sowie den korrespondierenden MODS-Elementen *genre* und *relatedItem* sind:
 
@@ -73,6 +76,7 @@ Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic*
 * `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
 * `<relatedItem type="original">` ist bei Übersetzungen üblich
 * Alle anderen Typen von relatedItem sind optional (*) 
+</details>
 
 ### *name*: Angaben zu den Autoren
 
@@ -88,6 +92,9 @@ Beispiel:
    </role>
 </name>
 ```
+
+<details>
+<summary>Details zu *namePart* und *roleTerm*</summary>
 
 #### *namePart*
 
@@ -141,6 +148,7 @@ Folgende role terms werden in diesem Projekt verwendet:
 | hnr       | honoree            | [beteil. Pers., Festschrift] | Honoratior   |
 
 * In den meisten  Zweifelsfällen — z.B. bei Interviewpartnern, beteiligten Musikern (CD), etc. — wurde „Mitarbeiter“ („ctb“) gewählt.
+</details>
 
 ### *titleInfo*: Angeben zum Werktitel
 
@@ -153,6 +161,10 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
    <subTitle>Erinnerung an Bruno Taut</subTitle>
 </titleInfo>
 ```
+
+<details>
+<summary>Details zu *nonSort* etc.</summary>
+
 * `<nonSort>` enthält Textteile, die bei der Titelsortierung nicht berücksichtigt werden. Dazu zählen Anführungszeichen, aber auch Pronomen. 
 * Aus Gründen der Such-Ökonomie enthalten Einträge darüber hinaus den vollen Titel in Form einer `<extension>` (am Ende der top-level elements):
 
@@ -163,6 +175,7 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
       </jb80:data>
 </extension> 
 ``` 
+</details>
 
 ### *originInfo*: Angaben zu Ort und Zeit der Veröffentlichung
 
@@ -182,7 +195,11 @@ Folgen immer dem oben angegebenen Muster. Nur für Buch-artige Veröffentlichung
 
 #### *dateIssued*: Angaben zum Datum der Veröffentlichung
 
-Das Publikationsdatum steht in `<dateIssued>`, welches immer innerhalb von `<originInfo>` angegeben werden muss. Ein *dateIssued* sollte in jedem Eintrag vorhanden sein, mehrere *dateIssued*-Angaben sind möglich. Dazu gibt es in JB 80 folgende Besonderheiten:
+Das Publikationsdatum steht in `<dateIssued>`, welches immer innerhalb von `<originInfo>` angegeben werden muss. Ein *dateIssued* sollte in jedem Eintrag vorhanden sein, mehrere *dateIssued*-Angaben sind möglich. 
+
+
+<details>
+<summary>Besonderheiten zu *dateIssued*</summary>
 
 ##### *keyDate*
 
@@ -230,3 +247,4 @@ Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 <dateIssued qualifier="questionable" />
 <edition>im Druck</edition>
 ```
+</details>
