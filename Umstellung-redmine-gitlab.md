@@ -1,6 +1,6 @@
 # Git von redmine auf gitlab.com umstellen mit TortioseGit
 
-- `dboe_tei_modelling` auf dem eigenen PC finden.
+- `japbib-web` auf dem eigenen PC finden.
 - Rechtsklick darauf oder in diesem Ordner
 - `TortoiseGit->Settungs`
 - Links etwa in der mitte des Baums gibt es `Git->Remote`
