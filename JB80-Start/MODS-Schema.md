@@ -31,54 +31,52 @@ Buch in  *relatedItem/@host*:
 Zeitschrift in *relatedItem/@host*:   
 * `<titleInfo>`
 * `<part>` = Angaben zur Zeitschriftennummer und Seitenzahlen des betreffenden Artikels
-* `<originInfo>` = hier nur Jahr 
+* `<originInfo>` = hier meist nur Jahr 
 
 
 ## Details 
 
 Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform realisiert.
 
-### *genre*, *relatedItem* und *subject*
+### *genre* und *subject*: Angaben zur Textsorte
 
 Beispiel:
 ```xml
 <genre authority="local">book</genre>
-...
-<relatedItem type="series">
-      <titleInfo>...</titleInfo>
-</relatedItem>
 ...
 <subject>
       <topic>Einzelwerk</topic>
 </subject>
 ```
 
-*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem* enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
-Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem) und Schlagworten (subject/topic) sind:
+*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem*  (s.u.) enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen. 
+ 
+Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic* sowie den korrespondierenden MODS-Elementen *genre* und *relatedItem* sind:
 
-| genre                         | relatedItem[@type]                        | subject/topic             |
-| ----------------------------- | ----------------------------------------- | ------------------------- |
-| book                          | *series, *original, *otherVersion         | Einzelwerk                |
-| book                          | *series, *original, *otherVersion         | Sammelwerk                |
-| journal                       | *series, *otherVersion                    | Zeitschrift               |
-| series                        | *otherVersion                             | Schriftenreihe            |
-| series                        | *otherVersion                             | Zeitschriftenartige Reihe |
-| bookSection                   | host, *original, *reviewOf, *otherVersion | Beitrag zu Sammelwerk     |
-| journalArticle                | host, *original, *reviewOf, *otherVersion | Zeitschriftenartikel      |
-| newspaperArticle              | host, *original, *reviewOf, *otherVersion | Zeitungsartikel           |
-| newspaperArticle, bookSection | host, reviewOf, *otherVersion; *series    | Rezension                 |
-| thesis                        | *original, *otherVersion                  | Habilitationsschrift      |
-| thesis                        | *original, *otherVersion                  | Dissertation              |
-| thesis                        | *original, *otherVersion                  | Magister-, Diplomarbeit   |
-
+|subject/topic              | genre                         | relatedItem[@type]| 
+| --------------------------| ------------------------------| ------------------|
+| Einzelwerk                | book                          | *                 |
+| Sammelwerk                | book                          | *                 |
+| Zeitschrift               | journal                       | *                 |
+| Schriftenreihe            | series                        | *                 |
+| Zeitschriftenartige Reihe | series                        | *                 |
+| Beitrag zu Sammelwerk     | bookSection                   | host, *           |
+| Zeitschriftenartikel      | journalArticle                | host, *           |
+| Zeitungsartikel           | newspaperArticle              | host, *           |
+| Rezension                 | *                             | reviewOf, *       |
+| Übersetzung               | *                             | original, *       |
+| Habilitationsschrift      | thesis, book                  | *                 |
+| Dissertation              | thesis                        | *                 |
+| Magister-, Diplomarbeit   | thesis                        | *                 |
+ 
 * `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend
 * `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
-* Alle anderen Typen sind optional (*)
-* `<relatedItem type="otherVersion">` wurde kaum eingesetzt, da aus dem urspr. Code nicht maschinell generierbar, wird aber ggf. händisch ergänzt.
+* `<relatedItem type="original">` ist bei Übersetzungen üblich
+* Alle anderen Typen von relatedItem sind optional (*) 
 
-### roleTerm 
+### name: Angeben zu den Autoren
 
-`<roleTerm>` ist ein Unterelement des `<name>` Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
+Beispiel:
 
 ```xml
 <name type="personal">
@@ -89,7 +87,31 @@ Die wichtigsten Textsorten mit den möglichen MODS-Elementen (genre, relatedItem
 </name>
 ```
 
-Folgende role terms werden in diesem Projekt erkannt und interpretiert (JB 80 output): 
+####namePart
+
+2 Typen: 
+1. *type="personal"*: menschliche Individuen
+2. **type="corporate"*: Institutionen, Firmen
+
+* *type="personal"* wird grundsätzlich nach dem Schema „Familienname, Vorname“ angegeben, eigene Tags für Vornamen etc. werden nicht verwendet. 
+* Historische japanische Namen wie z.B. „Murasaki Shikibu“ oder „Kamo no Chōmei“ werden ohne Beistriche angegeben, rezente Namen hingegen mit Beistrichen: „Abe, Kōbō“.
+* Bei mehreren Autoren steht jeder Name in einem eigenen `name`-Tag.
+* für nicht namentlich genannte weitere Autoren („et al.“) wird anstelle von *namePart* das Spezialtag `<etal/>` verwendet.
+
+```xml 
+<name type="personal">
+   <etal\>
+   <role>
+      <roleTerm type="code" authority="marcrelator">aut</roleTerm>
+   </role>
+</name>
+```
+
+#### roleTerm 
+
+`<roleTerm>` ist ein Unterelement des `<name>`-Tags und spezifiziert die Rolle einer Person im Hinblick auf die betreffende Publikation. 
+
+Folgende role terms werden in diesem Projekt verwendet: 
 
 | MODS-Code | Bedeutung          | LIDOS (urspr. Code)          | JB 80 output |
 | --------- | ------------------ | ---------------------------- | ------------ |
