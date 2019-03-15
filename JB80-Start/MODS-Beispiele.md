@@ -43,6 +43,33 @@
  ...
 ```
 
+## Zeitschrift 
+ 
+> *Japan aktuell. Zeitschrift für Politik, Wirtschaft und Kultur.* Bonn: Derpa, 1984–1997. (Ersch. zweimonatlich.)
+ 
+```xml
+...
+   <genre authority="local">journal</genre>
+   <titleInfo>
+      <title>Japan aktuell</title>
+      <subTitle>Zeitschrift für Politik, Wirtschaft und Kultur</subTitle>
+   </titleInfo>
+   <originInfo>
+      <dateIssued keyDate="yes" point="start">1984</dateIssued>
+      <dateIssued keyDate="no" point="end">1997</dateIssued>
+      <publisher>Derpa</publisher>
+      <place>
+         <placeTerm type="text">Bonn</placeTerm>
+      </place>
+      <issuance>serial</issuance>
+   </originInfo>
+   <note type="footnotes">Ersch. zweimonatlich</note> 
+   <subject usage="primary">
+      <topic>Zeitschrift</topic>
+   </subject>
+ ...
+```
+
 ### Zeitschriftenartikel
 
 > Abe, Kôbô/ Arimura, T. (Übs.), „Der rote Kokon.“ *Mu-u-ze* 5 (1986), S. 65–69 (orig. *Akai mayu*, 1950) 
