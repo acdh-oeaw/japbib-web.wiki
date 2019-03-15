@@ -38,16 +38,16 @@ Zeitschrift in *relatedItem/@host*:
 
 Folgende Details sind tlw. spezifisch für JB 80, wurden aber MODS-konform realisiert.
 
-### *genre* und *subject*: Angaben zur Textsorte
+### *genre* (und *subject*)
 
-*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden. *relatedItem*  (s.u.) enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen.
+*genre* enthält eine grobe Kategorisierung nach Textsorten, die durch Schlagworte (*subject/topic*) weiter verfeinert werden.
 
 Beispiel:
 ```xml
 <genre authority="local">book</genre>
 ...
 <subject>
-      <topic>Einzelwerk</topic>
+      <topic>Sammelwerk</topic>
 </subject>
 ```
 
@@ -76,6 +76,8 @@ Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic*
 | Dissertation              | thesis                        | *                 |
 | Magister-, Diplomarbeit   | thesis                        | *                 |
  
+*relatedItem*  (s.u.) enthält Daten zu anderen Publikationen, die mit dem Eintrag in spezifischer Beziehung stehen.
+
 * `<relatedItem type="host">` ist bei unselbständigen Publikationen verpflichtend
 * `<relatedItem type="reviewOf">` ist bei Rezensionen verpflichtend
 * `<relatedItem type="original">` ist bei Übersetzungen üblich
@@ -84,8 +86,9 @@ Die wichtigsten Textsorten mit den entsprechenden MODS-Elementen *subject/topic*
 
 </details>
 
-### *name*: Angaben zu den Autoren
+### *name*
 
+`<name>` enthält sämtliche Informationen zu den Autoren.
 Jedes name-Tag muss sowohl den Namen selbst (`namePart`) als auch eine Funktion (`role/roleTerm`) enthalten. 
 
 Beispiel:
@@ -160,9 +163,11 @@ Folgende role terms werden in diesem Projekt verwendet:
 </td></tr></table>
 </details>
 
-### *titleInfo*: Angeben zum Werktitel
+### *titleInfo*: 
 
-Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
+`<titleInfo>` enthält sämtliche Informationen zum Werktitel, z.B.
+
+>"Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
 
 ```xml
 <titleInfo>
@@ -190,7 +195,9 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
 </td></tr></table>
 </details>
 
-### *originInfo*: Angaben zu Ort und Zeit der Veröffentlichung
+### *originInfo*
+
+`<originInfo>` enthält alle Angaben zu Ort und Zeit der Veröffentlichung.
 
 ```xml
 <originInfo>
@@ -263,20 +270,65 @@ Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 </td></tr></table>
 </details>
 
-### physicalDescription: Angaben zu Seitenumfang, etc. bei Büchern
+### *physicalDescription*
 
-```
+`<physicalDescription>` enthält Angaben zum Seitenumfang, etc. („Kollationsvermerk“) bei Büchern.
+
+```xml
 <physicalDescription>
    <extent unit="page">100</extent>
    <note>Ill.</note>
 </physicalDescription>
 ```
 
-* `<physicalDescription>` kann im Fall von *genre=book* verwendet werden und enthält einen „Kollationsvermerk“. 
-* Das Subelement `<extent>` bezieht sich in diesem Fall immer auf Seiten und erhält daher das Attribut  `unit="page"`.
-*  <note> kann für alle anderen Kollationsvermerke verwendet werden.
+* Das Subelement `<extent unit="page">` bezieht sich hier auf den Seitenumfang des Werks.
+*  `<note>` kann für alle anderen Kollationsvermerke verwendet werden.
 
-### *subject*: Angaben zur Verschlagwortung
+### *relatedItem*
+
+```xml
+<relatedItem type="series">
+   <titleInfo>
+      <title>Mitteilungen der Gesellschaft für Natur- und Völkerkunde Ostasiens</title>
+   </titleInfo>
+   <part>
+   <detail type="volume">
+      <number>116</number>
+   </detail>
+   </part>
+</relatedItem>
+```
+
+Folgende Arten von verwandten  Publikationen werden unterschieden: 
+* `<relatedItem type="host">`: Übergeordnete Publikation (Sammelband, Zeitschrift) eines Artikels
+* `<relatedItem type="original">`: übersetztes Werk 
+* `<relatedItem type="reviewOf">`: rezensiertes Werk bei Rezensionen
+* `<relatedItem type="series">`: Angaben zur Reihe, in der eine   
+* `<relatedItem type="otherVersion">`
+
+* Alle Tags für selbständige Publikationen können in `relatedItem` eingebunden werden. Zusätzlich existiert das Subelement `part`, um die Beziehung zu einem untergeordnet Werk darzustellen.  
+ 
+#### *part*
+
+Wird meist in `type="host"` oder `type="series"` verwendet.
+Enthält Seiten, Bandnummer (Jahrgang) oder Ausgabennummer eines Artikels oder eines Werkes innerhalb einer Reihe.
+
+```xml
+<part>
+   <extent unit="page">
+      <start>65</start>
+      <end>69</end>
+   </extent>
+   <detail type="volume">
+      <number>116</number>
+   </detail>
+   <detail type="issue">
+      <number>5</number>
+   </detail>
+</part>
+```
+
+### *subject*
 
 `<subject>` wird verwendet um diverse Metaangaben zum Inhalt einer Publikation zu codieren. Jedes subject hat ein Attribut (@usage oder @displayLabel) und enthält ein oder mehrere Subelemente `<topic>`
 
