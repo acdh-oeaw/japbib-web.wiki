@@ -174,8 +174,8 @@ Bsp: "Dieses Japan ist auf Reisen". Erinnerung an Bruno Taut
 
 <details>
 <summary>Details zu nonSort etc.</summary>
+<table><tr><td>
 
-<table width="100%" cellpadding="10" border="2"><tr><td>
 * `<nonSort>` enthält Textteile, die bei der Titelsortierung nicht berücksichtigt werden. Dazu zählen Anführungszeichen, aber auch Pronomen. 
 * Aus Gründen der Such-Ökonomie enthalten Einträge darüber hinaus den vollen Titel in Form einer `<extension>` (am Ende der top-level elements):
 
@@ -262,3 +262,36 @@ Perioden werden durch `<dateIssued>` mit den Attributen *@point* ausgedrückt:
 ```
 </td></tr></table>
 </details>
+
+### physicalDescription: Angaben zu Seitenumfang, etc. bei Büchern
+
+```
+<physicalDescription>
+   <extent unit="page">100</extent>
+   <note>Ill.</note>
+</physicalDescription>
+```
+
+* `<physicalDescription>` kann im Fall von *genre=book* verwendet werden und enthält einen „Kollationsvermerk“. 
+* Das Subelement `<extent>` bezieht sich in diesem Fall immer auf Seiten und erhält daher das Attribut  `unit="page"`.
+*  <note> kann für alle anderen Kollationsvermerke verwendet werden.
+
+### *subject*: Angaben zur Verschlagwortung
+
+`<subject>` wird verwendet um diverse Metaangaben zum Inhalt einer Publikation zu codieren. Jedes subject hat ein Attribut (@usage oder @displayLabel) und enthält ein oder mehrere Subelemente `<topic>`
+
+```xml
+<subject usage="primary">
+   <topic>Volksreligion</topic>
+</subject>
+<subject usage="secondary">
+   <topic>Thema</topic>
+   <topic>Philosophie und Religion</topic>
+</subject>
+```
+
+Attribute: 
+* `@usage="primary"` zeigt ein spezifisches Schlagwort aus dem Thesaurus an, das dem Eintrag zugeordnet wurde
+* `@usage="secondary"` zeigt die dem *primary*-Schlagwort übergeordneten Schlagworte.
+* `@displayLabel="Stichworte"` zeigt ein frei vergebenes Stichwort an.
+* `@displayLabel="internal"` zeigt ein internes Stichwort an, das nicht angezeigt wird.
