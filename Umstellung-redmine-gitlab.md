@@ -12,4 +12,4 @@
 ## mass-update
 
 - im Unterordner mass-update muss dasselbe wie oben gemacht werden.
-- Unter URL steht hier wieder `https://<vnachname>@redmine.acdh.oeaw.ac.at/...` -> ersetzen durch `https://gitlab.com/acdh-oeaw/japan-bibliographie/mass-update.git`
+- Unter URL steht hier wieder `https://<vnachname>@redmine.acdh.oeaw.ac.at/...` -> ersetzen durch `https://gitlab.com/acdh-oeaw/japan-bibliographie/mass-updates.git`
