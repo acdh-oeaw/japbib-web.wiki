@@ -329,6 +329,24 @@ Enthält Seiten, Bandnummer (Jahrgang) oder Ausgabennummer eines Artikels oder e
 </part>
 ```
 
+### *note*
+
+In physicalDescription ohne type: 
+```xml
+<physicalDescription>
+    <note>
+       Literaturverzeichnis und Index (S. 291-312)
+    </note>
+  </physicalDescription>
+```
+(wird als "Kollationsvermerk" angezeigt.)
+
+Mit type (top-level)
+```xml
+<note type="footnotes">engl. Ausgabe 1980</note> 
+```xml
+(Wird als "Bemerkungen" angezeigt.)
+
 ### *subject*
 
 `<subject>` wird verwendet um diverse Metaangaben zum Inhalt einer Publikation zu codieren. Jedes subject hat ein Attribut (@usage oder @displayLabel) und enthält ein oder mehrere Subelemente `<topic>`
