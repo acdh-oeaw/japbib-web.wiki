@@ -331,7 +331,8 @@ Enthält Seiten, Bandnummer (Jahrgang) oder Ausgabennummer eines Artikels oder e
 
 ### *note*
 
-In physicalDescription ohne type: 
+In physicalDescription ohne type (wird als "Kollationsvermerk" angezeigt): 
+
 ```xml
 <physicalDescription>
     <note>
@@ -339,13 +340,11 @@ In physicalDescription ohne type:
     </note>
   </physicalDescription>
 ```
-(wird als "Kollationsvermerk" angezeigt.)
 
-Mit type (top-level)
+Als top-level Element mit type. (Wird als "Bemerkungen" angezeigt.)
 ```xml
 <note type="footnotes">engl. Ausgabe 1980</note> 
-```xml
-(Wird als "Bemerkungen" angezeigt.)
+```
 
 ### *subject*
 
