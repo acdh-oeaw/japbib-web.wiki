@@ -27,7 +27,7 @@
 ### Webstruktur und Daten
 * Das Datenbackup kopieren nach _BaseX-Pfad_\data 
 * "Git-Repos" kopieren (klonen) nach: _BaseX-Pfad_\webapp  (es sollte ein Verzeichnis \japbib-web entstehen, in der index.htm etc. liegen)
-* Repository mit x-query files kopieren: 
+* Repository mit x-query files kopieren: (vorerst nur intern, noch nicht veröffentlicht)
   * in japbib-web Rechtsklick -> Tortioise Git -> Submodule Update "mass-update": \japbib-web\mass-update wird ergänzt.
   * in \japbib-weg\mass-update: Rechtsklick -> Tortioise Git -> Switch/Checkout: "master" 
 
