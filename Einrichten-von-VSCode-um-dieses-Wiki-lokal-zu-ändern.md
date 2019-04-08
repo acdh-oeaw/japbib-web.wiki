@@ -12,8 +12,8 @@
 
 ## Wiki clonen
 
-- In einem passenden Ordner mit TortoiseGit: Klone ein Repository mit dem Namen des Hauptrepositories + endend auf `.wiki.git` (also hier https://gitlab.com/acdh-oeaw/japan-bibliographie/japan-bibliographie.wiki.git)
-- In VSCode `Ctrl+Shift+P` -> eintippen `Git: Clone` -> URL: https://gitlab.com/acdh-oeaw/japan-bibliographie/japan-bibliographie.wiki.git, ein Verzeichnis wird abgefragt.
+- In einem passenden Ordner mit TortoiseGit: Klone ein Repository mit dem Namen des Hauptrepositories + endend auf `.wiki.git` (also hier https://github.com/acdh-oeaw/japbib-web.wiki.git)
+- In VSCode `Ctrl+Shift+P` -> eintippen `Git: Clone` -> URL: https://github.com/acdh-oeaw/japbib-web.wiki.git, ein Verzeichnis wird abgefragt.
 
 ## Dateien bearbeiten
 
@@ -24,7 +24,3 @@
 ## Änderungen publizieren
 
 Mit commit und push werden die Änderungen im Wiki auf GitLab angezeigt.
-
-## Auf GitHub umziehen
-
-Das `...wiki.git` Repository sollte sich genau so auch auf GitHub.com einspielen lassen und dort das Wiki befüllen.
