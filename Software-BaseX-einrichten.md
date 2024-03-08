@@ -11,7 +11,7 @@
 * Parser: [ContextQL parser](http://maven.indexdata.com/org/z3950/zing/cql-java/1.13/cql-java-1.13.jar)
  
 * Website files: [auf Github](https://github.com/acdh-oeaw/japbib-web) 
-* Daten [aus ARCHE](https://arche.acdh.oeaw.ac.at/browser/oeaw_detail/hdl.handle.net/21.11115/0000-000C-297E-A)
+* Daten [aus ARCHE](https://hdl.handle.net/21.11115/0000-000C-297E-A)
   * `japbib_06-2019-04-05.xml` muss heruntergeladen und daraus in BaseX mit `Database->New...` ein neue Datenbank `japbib_06` erstellt werden
 
 * [nodejs](https://nodejs.org/en/) (tested with [nodejs 10.x LTS](https://nodejs.org/dist/latest-v10.x/))
